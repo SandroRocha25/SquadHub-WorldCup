@@ -1,0 +1,7 @@
+{
+  "name": "squadhubfinal",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
