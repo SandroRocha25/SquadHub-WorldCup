@@ -31,54 +31,7 @@
   }
 }
 
-.details-card {
-  margin: 0 1rem 1.5rem;
-
-  .detail-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--squadhub-border);
-
-    &:last-child {
-      border-bottom: none;
-    }
-
-    .detail-label {
-      color: var(--squadhub-muted);
-      font-size: 0.88rem;
-    }
-
-    .detail-value {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--squadhub-text);
-
-      &.neon {
-        color: var(--squadhub-neon);
-      }
-    }
-  }
-}
-
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 1rem 0.5rem;
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--squadhub-text);
-
-  ion-icon {
-    color: var(--squadhub-neon);
-    font-size: 1.2rem;
-  }
-}
-
 ion-list {
-  background: transparent;
   padding: 0 1rem 1rem;
 }
 

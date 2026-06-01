@@ -1,5 +1,5 @@
 <ion-header>
-  <ion-toolbar color="primary">
+  <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/players"></ion-back-button>
     </ion-buttons>
@@ -7,80 +7,71 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-
+<ion-content>
   @if (statusMessage) {
-    <ion-text color="danger">
-      <p class="ion-padding-horizontal">{{ statusMessage }}</p>
-    </ion-text>
+    <div class="error-banner">{{ statusMessage }}</div>
   }
 
-  <ion-item>
-    <ion-label position="stacked">Nome Completo *</ion-label>
-    <ion-input [(ngModel)]="player.name" name="name" placeholder="Ex: Bruno Fernandes"></ion-input>
-  </ion-item>
+  <div class="form-container">
+    <div class="sqd-card">
+      <ion-item>
+        <ion-label position="stacked">Nome Completo *</ion-label>
+        <ion-input [(ngModel)]="player.name" name="name" placeholder="Ex: Bruno Fernandes"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Posição *</ion-label>
+        <ion-select [(ngModel)]="player.position" name="position" placeholder="Selecione...">
+          <ion-select-option value="Guarda-Redes">Guarda-Redes</ion-select-option>
+          <ion-select-option value="Defesa">Defesa</ion-select-option>
+          <ion-select-option value="Médio">Médio</ion-select-option>
+          <ion-select-option value="Avançado">Avançado</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Clube Atual</ion-label>
+        <ion-input [(ngModel)]="player.club" name="club" placeholder="Ex: Manchester United"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Seleção Nacional *</ion-label>
+        <ion-select [(ngModel)]="player.teamId" name="teamId" placeholder="Selecione uma seleção...">
+          @for (t of teams; track t.id) {
+            <ion-select-option [value]="t.id">{{ t.country }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Número</ion-label>
+        <ion-input type="number" [(ngModel)]="player.number" name="number" placeholder="Ex: 8"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Data de Nascimento</ion-label>
+        <ion-input type="date" [(ngModel)]="player.birthDate" name="birthDate"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Internacionalizações (Caps)</ion-label>
+        <ion-input type="number" [(ngModel)]="player.caps" name="caps" placeholder="0"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Golos pela Seleção</ion-label>
+        <ion-input type="number" [(ngModel)]="player.goals" name="goals" placeholder="0"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">URL da Fotografia</ion-label>
+        <ion-input [(ngModel)]="player.fotoUrl" name="fotoUrl" placeholder="https://..."></ion-input>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>Titular Provável (11 Inicial)</ion-label>
+        <ion-checkbox [(ngModel)]="player.isStartingXI" name="isStartingXI" slot="end"></ion-checkbox>
+      </ion-item>
+    </div>
 
-  <ion-item>
-    <ion-label position="stacked">Posição *</ion-label>
-    <ion-select [(ngModel)]="player.position" name="position" placeholder="Selecione...">
-      <ion-select-option value="Guarda-Redes">Guarda-Redes</ion-select-option>
-      <ion-select-option value="Defesa">Defesa</ion-select-option>
-      <ion-select-option value="Médio">Médio</ion-select-option>
-      <ion-select-option value="Avançado">Avançado</ion-select-option>
-    </ion-select>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">Clube Atual</ion-label>
-    <ion-input [(ngModel)]="player.club" name="club" placeholder="Ex: Manchester United"></ion-input>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">Seleção Nacional *</ion-label>
-    <ion-select [(ngModel)]="player.teamId" name="teamId" placeholder="Selecione uma seleção...">
-      @for (t of teams; track t.id) {
-        <ion-select-option [value]="t.id">{{ t.country }}</ion-select-option>
-      }
-    </ion-select>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">Número</ion-label>
-    <ion-input type="number" [(ngModel)]="player.number" name="number" placeholder="Ex: 8"></ion-input>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">Data de Nascimento</ion-label>
-    <ion-input type="date" [(ngModel)]="player.birthDate" name="birthDate"></ion-input>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">Internacionalizações (Caps)</ion-label>
-    <ion-input type="number" [(ngModel)]="player.caps" name="caps" placeholder="0"></ion-input>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">Golos pela Seleção</ion-label>
-    <ion-input type="number" [(ngModel)]="player.goals" name="goals" placeholder="0"></ion-input>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">URL da Fotografia</ion-label>
-    <ion-input [(ngModel)]="player.fotoUrl" name="fotoUrl" placeholder="https://..."></ion-input>
-  </ion-item>
-
-  <ion-item>
-    <ion-label>Titular Provável (11 Inicial)</ion-label>
-    <ion-checkbox [(ngModel)]="player.isStartingXI" name="isStartingXI" slot="end"></ion-checkbox>
-  </ion-item>
-
-  <div style="display:flex; gap:12px; margin-top:24px; padding:0 16px;">
-    <ion-button fill="outline" color="medium" routerLink="/players" expand="block" style="flex:1">
-      Cancelar
-    </ion-button>
-    <ion-button color="primary" (click)="savePlayer()" expand="block" style="flex:1">
-      Guardar Jogador
-    </ion-button>
+    <div class="form-actions">
+      <ion-button fill="clear" color="medium" routerLink="/players" expand="block">
+        Cancelar
+      </ion-button>
+      <ion-button class="btn-save" (click)="savePlayer()" expand="block">
+        Guardar Jogador
+      </ion-button>
+    </div>
   </div>
-
 </ion-content>

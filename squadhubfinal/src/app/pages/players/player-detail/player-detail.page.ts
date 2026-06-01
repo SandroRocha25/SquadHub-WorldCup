@@ -1,7 +1,9 @@
 import { Component, OnInit, signal, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-  IonSpinner, IonItem, IonLabel, IonList, IonBadge, IonBackButton } from '@ionic/angular/standalone';
+  IonSpinner, IonAvatar, IonIcon, IonBackButton } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { createOutline } from 'ionicons/icons';
 import { Player } from '../../../core/models/player';
 import { PlayerService } from '../../../core/services/player';
 import { AgePipe } from '../../../core/pipes/age-pipe';
@@ -12,7 +14,7 @@ import { AgePipe } from '../../../core/pipes/age-pipe';
   imports: [
     RouterLink, AgePipe,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-    IonSpinner, IonItem, IonLabel, IonList, IonBadge, IonBackButton
+    IonSpinner, IonAvatar, IonIcon, IonBackButton
   ],
   templateUrl: './player-detail.page.html',
   styleUrls: ['./player-detail.page.scss']
@@ -24,7 +26,9 @@ export class PlayerDetailPage implements OnInit {
     private route: ActivatedRoute,
     private playerService: PlayerService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    addIcons({ createOutline });
+  }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');

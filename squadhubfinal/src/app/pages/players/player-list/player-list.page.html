@@ -1,10 +1,12 @@
 <ion-header>
-  <ion-toolbar color="primary">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
     <ion-title>Jogadores</ion-title>
     <ion-buttons slot="end">
-      <ion-button routerLink="/players/new" fill="solid" color="success">
-        <ion-icon name="add" slot="start"></ion-icon>
-        Novo
+      <ion-button routerLink="/players/new" fill="clear">
+        <ion-icon name="add-circle-outline" slot="icon-only"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -13,57 +15,48 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-
-  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-    <ion-chip (click)="sortByGoals()" color="primary" outline="true">
-      Golos {{ goalsSortAsc ? '↑' : '↓' }}
-    </ion-chip>
-    <ion-chip (click)="sortByCaps()" color="primary" outline="true">
-      Caps {{ capsSortAsc ? '↑' : '↓' }}
-    </ion-chip>
-    <ion-chip (click)="resetSort()" color="medium" outline="true">
-      Reset
-    </ion-chip>
+<ion-content>
+  <div class="filter-sort-bar">
+    <ion-chip (click)="sortByGoals()" [class.active-sort]="!goalsSortAsc">Golos</ion-chip>
+    <ion-chip (click)="sortByCaps()" [class.active-sort]="!capsSortAsc">Caps</ion-chip>
+    <ion-chip (click)="resetSort()">Reset</ion-chip>
   </div>
 
   @if (isLoading()) {
-    <div class="ion-text-center ion-padding">
-      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <div class="loading-state">
+      <ion-spinner name="crescent"></ion-spinner>
       <p>A carregar jogadores...</p>
     </div>
   } @else {
-    @for (player of sortedPlayers(); track player.id) {
-      <ion-card>
-        <ion-item [routerLink]="['/players', player.id]" button detail="true" lines="none">
-          <ion-avatar slot="start">
-            <img [src]="player.fotoUrl || 'https://via.placeholder.com/45'" [alt]="player.name">
-          </ion-avatar>
-          <ion-label>
-            <h3 style="font-weight:700;">{{ player.name }}</h3>
-            <p>{{ player.position }} | #{{ player.number }} | {{ player.club }}</p>
-            <p>Caps: {{ player.caps }} | Golos: {{ player.goals }}</p>
-          </ion-label>
-          @if (player.isStartingXI) {
-            <ion-badge slot="end" color="success">Titular</ion-badge>
-          } @else {
-            <ion-badge slot="end" color="medium">Suplente</ion-badge>
-          }
-        </ion-item>
-        <div style="display:flex; gap:8px; padding:8px 16px;">
-          <ion-button [routerLink]="['/players/edit', player.id]" fill="outline" color="warning" size="small" expand="block" style="flex:1">
-            Editar
-          </ion-button>
-          <ion-button (click)="deletePlayer(player.id!)" fill="outline" color="danger" size="small" expand="block" style="flex:1">
-            Eliminar
-          </ion-button>
+    <div class="list-container">
+      @for (player of sortedPlayers(); track player.id) {
+        <div class="player-row">
+          <a class="player-row-main" [routerLink]="['/players', player.id]">
+            <img class="player-avatar" [src]="player.fotoUrl || 'https://via.placeholder.com/45'" [alt]="player.name">
+            <div class="player-info">
+              <h2>
+                {{ player.name }}
+                @if (player.isStartingXI) {
+                  <span class="badge-starter">Titular</span>
+                }
+              </h2>
+              <p>{{ player.position }} | #{{ player.number }} | {{ player.club }}</p>
+              <p>Caps: {{ player.caps }} · Golos: {{ player.goals }}</p>
+            </div>
+            <ion-icon name="chevron-forward-outline" class="row-arrow"></ion-icon>
+          </a>
+          <div class="row-actions">
+            <ion-button [routerLink]="['/players/edit', player.id]" fill="outline" color="primary" size="small" expand="block">
+              Editar
+            </ion-button>
+            <ion-button (click)="deletePlayer(player.id!)" fill="outline" color="danger" size="small" expand="block">
+              Eliminar
+            </ion-button>
+          </div>
         </div>
-      </ion-card>
-    } @empty {
-      <div class="ion-text-center ion-padding">
-        <p>Nenhum jogador encontrado.</p>
-      </div>
-    }
+      } @empty {
+        <p class="empty-state">Nenhum jogador encontrado.</p>
+      }
+    </div>
   }
-
 </ion-content>

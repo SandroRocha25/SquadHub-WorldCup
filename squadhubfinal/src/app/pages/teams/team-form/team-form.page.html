@@ -1,5 +1,5 @@
 <ion-header>
-  <ion-toolbar color="primary">
+  <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/teams"></ion-back-button>
     </ion-buttons>
@@ -7,52 +7,48 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-
+<ion-content>
   @if (statusMessage) {
-    <ion-text color="danger">
-      <p class="ion-padding-horizontal">{{ statusMessage }}</p>
-    </ion-text>
+    <div class="error-banner">{{ statusMessage }}</div>
   }
 
-  <ion-item>
-    <ion-label position="stacked">País *</ion-label>
-    <ion-input [(ngModel)]="team.country" name="country" placeholder="Ex: Portugal"></ion-input>
-  </ion-item>
+  <div class="form-container">
+    <div class="sqd-card">
+      <ion-item>
+        <ion-label position="stacked">País *</ion-label>
+        <ion-input [(ngModel)]="team.country" name="country" placeholder="Ex: Portugal"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Confederação *</ion-label>
+        <ion-select [(ngModel)]="team.confederation" name="confederation" placeholder="Selecione...">
+          <ion-select-option value="UEFA">UEFA (Europa)</ion-select-option>
+          <ion-select-option value="CONMEBOL">CONMEBOL (América do Sul)</ion-select-option>
+          <ion-select-option value="CAF">CAF (África)</ion-select-option>
+          <ion-select-option value="CONCACAF">CONCACAF (América do Norte/Central)</ion-select-option>
+          <ion-select-option value="AFC">AFC (Ásia)</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Treinador</ion-label>
+        <ion-input [(ngModel)]="team.coach" name="coach" placeholder="Ex: Roberto Martínez"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Ranking FIFA</ion-label>
+        <ion-input type="number" [(ngModel)]="team.fifaRanking" name="fifaRanking" placeholder="Ex: 7"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">URL da Bandeira</ion-label>
+        <ion-input [(ngModel)]="team.flagUrl" name="flagUrl" placeholder="https://..."></ion-input>
+      </ion-item>
+    </div>
 
-  <ion-item>
-    <ion-label position="stacked">Confederação *</ion-label>
-    <ion-select [(ngModel)]="team.confederation" name="confederation" placeholder="Selecione...">
-      <ion-select-option value="UEFA">UEFA (Europa)</ion-select-option>
-      <ion-select-option value="CONMEBOL">CONMEBOL (América do Sul)</ion-select-option>
-      <ion-select-option value="CAF">CAF (África)</ion-select-option>
-      <ion-select-option value="CONCACAF">CONCACAF (América do Norte/Central)</ion-select-option>
-      <ion-select-option value="AFC">AFC (Ásia)</ion-select-option>
-    </ion-select>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">Treinador</ion-label>
-    <ion-input [(ngModel)]="team.coach" name="coach" placeholder="Ex: Roberto Martínez"></ion-input>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">Ranking FIFA</ion-label>
-    <ion-input type="number" [(ngModel)]="team.fifaRanking" name="fifaRanking" placeholder="Ex: 7"></ion-input>
-  </ion-item>
-
-  <ion-item>
-    <ion-label position="stacked">URL da Bandeira</ion-label>
-    <ion-input [(ngModel)]="team.flagUrl" name="flagUrl" placeholder="https://..."></ion-input>
-  </ion-item>
-
-  <div style="display:flex; gap:12px; margin-top:24px; padding:0 16px;">
-    <ion-button fill="outline" color="medium" routerLink="/teams" expand="block" style="flex:1">
-      Cancelar
-    </ion-button>
-    <ion-button color="success" (click)="saveTeam()" expand="block" style="flex:1">
-      Guardar Seleção
-    </ion-button>
+    <div class="form-actions">
+      <ion-button fill="clear" color="medium" routerLink="/teams" expand="block">
+        Cancelar
+      </ion-button>
+      <ion-button class="btn-save" (click)="saveTeam()" expand="block">
+        Guardar Seleção
+      </ion-button>
+    </div>
   </div>
-
 </ion-content>

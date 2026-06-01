@@ -1,12 +1,11 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-  IonList, IonItem, IonLabel, IonAvatar, IonBadge, IonSpinner, IonIcon,
-  IonChip, IonCard, IonSearchbar } from '@ionic/angular/standalone';
+  IonMenuButton, IonSpinner, IonIcon, IonChip, IonSearchbar } from '@ionic/angular/standalone';
 import { PlayerService } from '../../../core/services/player';
 import { Player } from '../../../core/models/player';
 import { addIcons } from 'ionicons';
-import { add, refreshOutline } from 'ionicons/icons';
+import { addCircleOutline, chevronForwardOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-player-list',
@@ -14,8 +13,7 @@ import { add, refreshOutline } from 'ionicons/icons';
   imports: [
     RouterLink,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-    IonList, IonItem, IonLabel, IonAvatar, IonBadge, IonSpinner, IonIcon,
-    IonChip, IonCard, IonSearchbar
+    IonMenuButton, IonSpinner, IonIcon, IonChip, IonSearchbar
   ],
   templateUrl: './player-list.page.html',
   styleUrls: ['./player-list.page.scss']
@@ -30,7 +28,7 @@ export class PlayerListPage implements OnInit {
   searchTerm = '';
 
   constructor(private playerService: PlayerService) {
-    addIcons({ add, refreshOutline });
+    addIcons({ addCircleOutline, chevronForwardOutline });
   }
 
   ngOnInit(): void {

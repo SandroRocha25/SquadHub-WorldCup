@@ -1,10 +1,12 @@
 <ion-header>
-  <ion-toolbar color="primary">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
     <ion-title>Seleções Nacionais</ion-title>
     <ion-buttons slot="end">
-      <ion-button routerLink="/teams/new" fill="solid" color="success">
-        <ion-icon name="add" slot="start"></ion-icon>
-        Nova Seleção
+      <ion-button routerLink="/teams/new" fill="clear">
+        <ion-icon name="add-circle-outline" slot="icon-only"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -13,56 +15,36 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-
+<ion-content>
   @if (isLoading()) {
-    <div class="ion-text-center ion-padding">
-      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <div class="loading-state">
+      <ion-spinner name="crescent"></ion-spinner>
       <p>A carregar seleções...</p>
     </div>
   } @else {
-    <ion-grid>
-      <ion-row>
-        @for (team of filteredTeams(); track team.id) {
-          <ion-col size="12" size-md="6" size-lg="4">
-            <ion-card>
-              <img [src]="team.flagUrl" alt="Bandeira de {{ team.country }}"
-                   style="width:100%; height:180px; object-fit:cover;">
-              <ion-card-header>
-                <ion-card-title>{{ team.country }}</ion-card-title>
-                <ion-card-subtitle>
-                  <ion-icon name="trophy-outline"></ion-icon>
-                  Ranking FIFA: #{{ team.fifaRanking }}
-                </ion-card-subtitle>
-              </ion-card-header>
-              <ion-card-content>
-                <p>
-                  <ion-icon name="globe-outline"></ion-icon>
-                  {{ team.confederation }}
-                </p>
-                <div style="display:flex; gap:8px; margin-top:8px;">
-                  <ion-button [routerLink]="['/teams', team.id]" fill="outline" color="primary" size="small" expand="block" style="flex:1">
-                    Detalhes
-                  </ion-button>
-                  <ion-button [routerLink]="['/teams/edit', team.id]" fill="outline" color="warning" size="small" expand="block" style="flex:1">
-                    Editar
-                  </ion-button>
-                  <ion-button (click)="deleteTeam(team.id!)" fill="outline" color="danger" size="small" expand="block" style="flex:1">
-                    Eliminar
-                  </ion-button>
-                </div>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        } @empty {
-          <ion-col size="12">
-            <div class="ion-text-center ion-padding">
-              <p>Nenhuma seleção encontrada.</p>
+    <div class="list-container">
+      @for (team of filteredTeams(); track team.id) {
+        <div class="team-row">
+          <a class="team-row-main" [routerLink]="['/teams', team.id]">
+            <img class="team-flag" [src]="team.flagUrl" [alt]="team.country">
+            <div class="team-info">
+              <h2>{{ team.country }}</h2>
+              <p>{{ team.confederation }} · Ranking #{{ team.fifaRanking }}</p>
             </div>
-          </ion-col>
-        }
-      </ion-row>
-    </ion-grid>
+            <ion-icon name="chevron-forward-outline" class="row-arrow"></ion-icon>
+          </a>
+          <div class="row-actions">
+            <ion-button [routerLink]="['/teams/edit', team.id]" fill="outline" color="primary" size="small" expand="block">
+              Editar
+            </ion-button>
+            <ion-button (click)="deleteTeam(team.id!)" fill="outline" color="danger" size="small" expand="block">
+              Eliminar
+            </ion-button>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty-state">Nenhuma seleção encontrada.</p>
+      }
+    </div>
   }
-
 </ion-content>

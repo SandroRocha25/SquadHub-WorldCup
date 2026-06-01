@@ -1,57 +1,49 @@
-ion-list {
-  background: transparent;
-  padding: 1rem;
-}
-
-.team-item {
-  --background: var(--squadhub-surface);
-  --color: var(--squadhub-text);
-  --border-color: transparent;
-  border-radius: 12px;
+.team-row {
+  background: var(--squadhub-surface);
   border: 1px solid var(--squadhub-border);
-  margin-bottom: 0.8rem;
+  border-radius: 12px;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
 
-  ion-avatar {
-    width: 48px;
-    height: 32px;
-    border-radius: 4px;
+  .team-row-main {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    text-decoration: none;
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 4px;
+    &:active {
+      background: var(--squadhub-hover);
     }
   }
 
-  h2 {
-    font-weight: 700;
+  .team-flag {
+    width: 56px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .team-info {
+    flex: 1;
+
+    h2 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--squadhub-text);
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--squadhub-muted);
+    }
+  }
+
+  .row-arrow {
+    color: var(--squadhub-muted);
     font-size: 1rem;
-    color: var(--squadhub-text);
-  }
-
-  p {
-    font-size: 0.82rem;
-    color: var(--squadhub-muted);
-  }
-}
-
-ion-card {
-  --background: var(--squadhub-surface);
-  border: 1px solid var(--squadhub-border);
-  border-radius: 12px;
-
-  ion-card-title {
-    color: var(--squadhub-text);
-    font-weight: 700;
-  }
-
-  ion-card-subtitle {
-    color: var(--squadhub-muted);
-    margin-top: 4px;
-  }
-
-  ion-card-content {
-    color: var(--squadhub-muted);
   }
 }

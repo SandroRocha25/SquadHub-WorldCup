@@ -1,22 +1,20 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-  IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle,
-  IonSpinner, IonIcon, IonGrid, IonRow, IonCol, IonSearchbar, IonList, IonAvatar, IonLabel } from '@ionic/angular/standalone';
+  IonMenuButton, IonSpinner, IonIcon, IonSearchbar } from '@ionic/angular/standalone';
 import { TeamService } from '../../../core/services/team';
 import { PlayerService } from '../../../core/services/player';
 import { Team } from '../../../core/models/team';
 import { addIcons } from 'ionicons';
-import { add, globeOutline, trophyOutline } from 'ionicons/icons';
+import { addCircleOutline, createOutline, trashOutline, chevronForwardOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-team-list',
   standalone: true,
-  imports: [IonLabel, IonAvatar, IonList, 
+  imports: [
     RouterLink,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-    IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle,
-    IonSpinner, IonIcon, IonGrid, IonRow, IonCol, IonSearchbar
+    IonMenuButton, IonSpinner, IonIcon, IonSearchbar
   ],
   templateUrl: './team-list.page.html',
   styleUrls: ['./team-list.page.scss']
@@ -31,7 +29,7 @@ export class TeamListPage implements OnInit {
     private teamService: TeamService,
     private playerService: PlayerService
   ) {
-    addIcons({ add, globeOutline, trophyOutline });
+    addIcons({ addCircleOutline, createOutline, trashOutline, chevronForwardOutline });
   }
 
   ngOnInit(): void {

@@ -1,17 +1,17 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { IonApp, IonSplitPane, IonMenu, IonContent, IonList, IonListHeader,
+import { IonApp, IonSplitPane, IonMenu, IonContent, IonList,
   IonMenuToggle, IonItem, IonIcon, IonLabel, IonRouterOutlet,
   IonHeader, IonToolbar, IonTitle } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { globeOutline, personOutline } from 'ionicons/icons';
+import { globeOutline, peopleOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
     RouterLink, RouterLinkActive,
-    IonApp, IonSplitPane, IonMenu, IonContent, IonList, IonListHeader,
+    IonApp, IonSplitPane, IonMenu, IonContent, IonList,
     IonMenuToggle, IonItem, IonIcon, IonLabel, IonRouterOutlet,
     IonHeader, IonToolbar, IonTitle
   ],
@@ -19,6 +19,6 @@ import { globeOutline, personOutline } from 'ionicons/icons';
 })
 export class AppComponent {
   constructor() {
-    addIcons({ globeOutline, personOutline });
+    addIcons({ globeOutline, peopleOutline });
   }
 }

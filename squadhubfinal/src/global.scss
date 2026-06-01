@@ -9,12 +9,21 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 @import '@ionic/angular/css/palettes/dark.system.css';
-
 @import 'theme/variables';
+
+// ─── Base ─────────────────────────────────────────────────────────────────────
 
 * {
   font-family: 'Outfit', sans-serif;
 }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb {
+  background: var(--squadhub-hover);
+  border-radius: 4px;
+}
+
+// ─── Ionic overrides ──────────────────────────────────────────────────────────
 
 ion-content {
   --background: var(--squadhub-bg);
@@ -24,11 +33,18 @@ ion-list {
   background: transparent !important;
 }
 
-ion-card {
+ion-item {
   --background: var(--squadhub-surface);
-  border: 1px solid var(--squadhub-border);
-  border-radius: 12px;
-  box-shadow: none;
+  --color: var(--squadhub-text);
+  --border-color: var(--squadhub-border);
+}
+
+ion-back-button {
+  --color: var(--squadhub-neon);
+}
+
+ion-spinner {
+  color: var(--squadhub-neon);
 }
 
 ion-searchbar {
@@ -46,22 +62,203 @@ ion-chip {
   font-weight: 600;
 }
 
-ion-back-button {
-  --color: var(--squadhub-neon);
+ion-checkbox {
+  --checkbox-background-checked: var(--squadhub-neon);
+  --checkmark-color: #000;
 }
 
-ion-spinner {
-  color: var(--squadhub-neon);
+// ─── Badges ───────────────────────────────────────────────────────────────────
+
+.badge-starter {
+  background: var(--squadhub-neon);
+  color: #000;
+  font-weight: 800;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
 }
 
-ion-item {
-  --background: var(--squadhub-surface);
-  --color: var(--squadhub-text);
-  --border-color: var(--squadhub-border);
-}
-
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-thumb {
+.badge-position {
   background: var(--squadhub-hover);
-  border-radius: 4px;
+  color: var(--squadhub-muted);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+// ─── Cards ────────────────────────────────────────────────────────────────────
+
+.sqd-card {
+  background: var(--squadhub-surface);
+  border-radius: 12px;
+  border: 1px solid var(--squadhub-border);
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+// ─── Detail rows (team-detail, player-detail) ─────────────────────────────────
+
+.details-card {
+  margin: 0 1rem 1.5rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--squadhub-border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.detail-label {
+  color: var(--squadhub-muted);
+  font-size: 0.88rem;
+}
+
+.detail-value {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--squadhub-text);
+
+  &.neon {
+    color: var(--squadhub-neon);
+  }
+}
+
+// ─── Section title ────────────────────────────────────────────────────────────
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 1rem 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--squadhub-text);
+
+  ion-icon {
+    color: var(--squadhub-neon);
+    font-size: 1.2rem;
+  }
+}
+
+// ─── States ───────────────────────────────────────────────────────────────────
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  gap: 1rem;
+  color: var(--squadhub-muted);
+
+  ion-spinner {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--squadhub-muted);
+  margin-top: 3rem;
+  font-size: 1rem;
+}
+
+// ─── List pages ───────────────────────────────────────────────────────────────
+
+.list-container {
+  padding: 0.8rem 1rem;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--squadhub-border);
+
+  ion-button {
+    flex: 1;
+  }
+}
+
+.filter-sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+
+  ion-chip {
+    --color: var(--squadhub-muted);
+    border: 1px solid var(--squadhub-border);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+
+    &.active-sort {
+      --background: rgba(204, 255, 0, 0.1);
+      --color: var(--squadhub-neon);
+      border-color: var(--squadhub-neon);
+    }
+  }
+}
+
+// ─── Forms ────────────────────────────────────────────────────────────────────
+
+.form-container {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.error-banner {
+  margin: 0.8rem 1rem 0;
+  padding: 0.7rem 1rem;
+  background: rgba(255, 51, 102, 0.1);
+  border: 1px solid var(--squadhub-danger);
+  border-radius: 8px;
+  color: var(--squadhub-danger);
+  font-size: 0.88rem;
+}
+
+.sqd-card ion-item {
+  --background: transparent;
+  --color: var(--squadhub-text);
+  --border-color: transparent;
+
+  ion-label {
+    color: var(--squadhub-muted) !important;
+    font-size: 0.82rem !important;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  ion-input,
+  ion-select {
+    --color: var(--squadhub-text);
+    --placeholder-color: var(--squadhub-muted);
+    font-size: 0.95rem;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-save {
+  --background: var(--squadhub-neon);
+  --color: #000;
+  --border-radius: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex: 1;
 }
