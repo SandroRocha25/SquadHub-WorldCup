@@ -8,6 +8,9 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar (ionInput)="search($event)" placeholder="Pesquisar por país ou confederação..." debounce="300"></ion-searchbar>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
@@ -20,7 +23,7 @@
   } @else {
     <ion-grid>
       <ion-row>
-        @for (team of teams(); track team.id) {
+        @for (team of filteredTeams(); track team.id) {
           <ion-col size="12" size-md="6" size-lg="4">
             <ion-card>
               <img [src]="team.flagUrl" alt="Bandeira de {{ team.country }}"
@@ -54,8 +57,7 @@
         } @empty {
           <ion-col size="12">
             <div class="ion-text-center ion-padding">
-              <p>Ainda não existem seleções registadas.</p>
-              <ion-button routerLink="/teams/new" color="success">Adicionar Seleção</ion-button>
+              <p>Nenhuma seleção encontrada.</p>
             </div>
           </ion-col>
         }

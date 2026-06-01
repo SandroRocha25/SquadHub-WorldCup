@@ -8,21 +8,21 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar (ionInput)="search($event)" placeholder="Pesquisar por nome, posição ou clube..." debounce="300"></ion-searchbar>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
 
   <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
     <ion-chip (click)="sortByGoals()" color="primary" outline="true">
-      <ion-icon name="arrow-down-outline"></ion-icon>
-      Por Golos
+      Golos {{ goalsSortAsc ? '↑' : '↓' }}
     </ion-chip>
     <ion-chip (click)="sortByCaps()" color="primary" outline="true">
-      <ion-icon name="arrow-down-outline"></ion-icon>
-      Por Caps
+      Caps {{ capsSortAsc ? '↑' : '↓' }}
     </ion-chip>
     <ion-chip (click)="resetSort()" color="medium" outline="true">
-      <ion-icon name="refresh-outline"></ion-icon>
       Reset
     </ion-chip>
   </div>
@@ -33,9 +33,9 @@
       <p>A carregar jogadores...</p>
     </div>
   } @else {
-    <ion-list>
-      @for (player of sortedPlayers(); track player.id) {
-        <ion-item [routerLink]="['/players', player.id]" button detail="true">
+    @for (player of sortedPlayers(); track player.id) {
+      <ion-card>
+        <ion-item [routerLink]="['/players', player.id]" button detail="true" lines="none">
           <ion-avatar slot="start">
             <img [src]="player.fotoUrl || 'https://via.placeholder.com/45'" [alt]="player.name">
           </ion-avatar>
@@ -44,31 +44,26 @@
             <p>{{ player.position }} | #{{ player.number }} | {{ player.club }}</p>
             <p>Caps: {{ player.caps }} | Golos: {{ player.goals }}</p>
           </ion-label>
-          <div slot="end" style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
-            @if (player.isStartingXI) {
-              <ion-badge color="success">Titular</ion-badge>
-            } @else {
-              <ion-badge color="medium">Suplente</ion-badge>
-            }
-            <div style="display:flex; gap:4px; margin-top:4px;">
-              <ion-button [routerLink]="['/players/edit', player.id]" fill="outline" color="warning" size="small"
-                          (click)="$event.stopPropagation()">
-                Editar
-              </ion-button>
-              <ion-button fill="outline" color="danger" size="small"
-                          (click)="$event.stopPropagation(); deletePlayer(player.id!)">
-                Eliminar
-              </ion-button>
-            </div>
-          </div>
+          @if (player.isStartingXI) {
+            <ion-badge slot="end" color="success">Titular</ion-badge>
+          } @else {
+            <ion-badge slot="end" color="medium">Suplente</ion-badge>
+          }
         </ion-item>
-      } @empty {
-        <div class="ion-text-center ion-padding">
-          <p>Ainda não existem jogadores registados.</p>
-          <ion-button routerLink="/players/new" color="success">Adicionar Jogador</ion-button>
+        <div style="display:flex; gap:8px; padding:8px 16px;">
+          <ion-button [routerLink]="['/players/edit', player.id]" fill="outline" color="warning" size="small" expand="block" style="flex:1">
+            Editar
+          </ion-button>
+          <ion-button (click)="deletePlayer(player.id!)" fill="outline" color="danger" size="small" expand="block" style="flex:1">
+            Eliminar
+          </ion-button>
         </div>
-      }
-    </ion-list>
+      </ion-card>
+    } @empty {
+      <div class="ion-text-center ion-padding">
+        <p>Nenhum jogador encontrado.</p>
+      </div>
+    }
   }
 
 </ion-content>

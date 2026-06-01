@@ -35,3 +35,163 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --brand-neon: #ccff00;
+  --surface-dark: #1c1c21;
+  --surface-hover: #26262d;
+  --bg-dark: #38383f;
+  --text-main: #f8fafc;
+  --text-muted: #8b8b99;
+  --danger-color: #ff3366;
+}
+
+* {
+  font-family: 'Outfit', sans-serif;
+}
+
+// Ionic theme overrides
+ion-content {
+  --background: var(--bg-dark);
+  --color: var(--text-main);
+}
+
+ion-toolbar {
+  --background: var(--surface-dark);
+  --color: var(--text-main);
+  --border-color: rgba(255, 255, 255, 0.05);
+}
+
+ion-menu ion-content {
+  --background: var(--surface-dark);
+}
+
+ion-item {
+  --background: var(--surface-dark);
+  --color: var(--text-main);
+  --border-color: rgba(255, 255, 255, 0.05);
+  --highlight-color-focused: var(--brand-neon);
+}
+
+ion-item.selected {
+  --color: var(--brand-neon);
+  border-left: 3px solid var(--brand-neon);
+  --background: rgba(204, 255, 0, 0.05);
+}
+
+ion-label {
+  --color: var(--text-main) !important;
+}
+
+ion-card {
+  --background: var(--surface-dark);
+  --color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+ion-card-title {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+ion-card-subtitle {
+  color: var(--text-muted);
+}
+
+ion-card-content {
+  color: var(--text-muted);
+}
+
+ion-list {
+  background: transparent !important;
+}
+
+ion-chip {
+  --background: var(--surface-dark);
+  --color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+
+  &[color="primary"] {
+    --background: rgba(204, 255, 0, 0.1);
+    --color: var(--brand-neon);
+    border-color: var(--brand-neon);
+  }
+}
+
+ion-button {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &[color="success"] {
+    --background: var(--brand-neon);
+    --color: #000;
+    --background-hover: #b3e600;
+  }
+
+  &[color="primary"] {
+    --background: var(--brand-neon);
+    --color: #000;
+  }
+}
+
+ion-badge {
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+ion-input {
+  --background: var(--bg-dark);
+  --color: var(--text-main);
+  --placeholder-color: var(--text-muted);
+  --border-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  margin-top: 4px;
+
+  &:focus-within {
+    border-color: var(--brand-neon);
+  }
+}
+
+ion-select {
+  --background: var(--bg-dark);
+  --color: var(--text-main);
+  --placeholder-color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+ion-checkbox {
+  --checkbox-background-checked: var(--brand-neon);
+  --checkmark-color: #000;
+  --border-color-checked: var(--brand-neon);
+}
+
+ion-spinner {
+  --color: var(--brand-neon);
+}
+
+ion-back-button {
+  --color: var(--brand-neon);
+}
+
+ion-split-pane {
+  --border: 1px solid rgba(255, 255, 255, 0.05);
+  --side-width: 260px;
+}
+
+// Scrollbar
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb {
+  background: var(--surface-hover);
+  border-radius: 4px;
+}

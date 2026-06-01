@@ -68,34 +68,50 @@ export class PlayerFormPage implements OnInit {
   }
 
   savePlayer(): void {
-    this.statusMessage = '';
+  this.statusMessage = '';
 
-    if (!this.player.name?.trim()) {
-      this.statusMessage = 'O campo Nome é obrigatório.';
-      return;
-    }
-
-    if (!this.player.teamId) {
-      this.statusMessage = 'Tens de selecionar uma seleção.';
-      return;
-    }
-
-    if (this.player.id) {
-      this.playerService.updatePlayer(this.player.id, this.player).subscribe({
-        next: () => this.router.navigate(['/players']),
-        error: (err: Error) => {
-          console.error('Erro ao atualizar jogador', err);
-          this.statusMessage = 'Erro ao atualizar jogador.';
-        }
-      });
-    } else {
-      this.playerService.createPlayer(this.player).subscribe({
-        next: () => this.router.navigate(['/players']),
-        error: (err: Error) => {
-          console.error('Erro ao criar jogador', err);
-          this.statusMessage = 'Erro ao criar jogador.';
-        }
-      });
-    }
+  if (!this.player.name?.trim()) {
+    this.statusMessage = 'O campo Nome é obrigatório.';
+    return;
   }
+
+  if (!this.player.teamId) {
+    this.statusMessage = 'Tens de selecionar uma seleção.';
+    return;
+  }
+
+  this.playerService.getPlayers().subscribe({
+    next: (players) => {
+      const duplicate = players.some(p =>
+        p.name.toLowerCase() === this.player.name.toLowerCase() &&
+        p.teamId === this.player.teamId &&
+        p.id !== this.player.id
+      );
+
+      if (duplicate) {
+        this.statusMessage = 'Já existe um jogador com este nome nesta seleção.';
+        return;
+      }
+
+      if (this.player.id) {
+        this.playerService.updatePlayer(this.player.id, this.player).subscribe({
+          next: () => this.router.navigate(['/players']),
+          error: (err: Error) => {
+            console.error('Erro ao atualizar jogador', err);
+            this.statusMessage = 'Erro ao atualizar jogador.';
+          }
+        });
+      } else {
+        this.playerService.createPlayer(this.player).subscribe({
+          next: () => this.router.navigate(['/players']),
+          error: (err: Error) => {
+            console.error('Erro ao criar jogador', err);
+            this.statusMessage = 'Erro ao criar jogador.';
+          }
+        });
+      }
+    },
+    error: (err) => console.error('Erro ao verificar jogadores', err)
+  });
+}
 }

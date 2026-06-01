@@ -2,11 +2,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
   IonList, IonItem, IonLabel, IonAvatar, IonBadge, IonSpinner, IonIcon,
-  IonChip } from '@ionic/angular/standalone';
+  IonChip, IonCard, IonSearchbar } from '@ionic/angular/standalone';
 import { PlayerService } from '../../../core/services/player';
 import { Player } from '../../../core/models/player';
 import { addIcons } from 'ionicons';
-import { add, arrowDownOutline, refreshOutline } from 'ionicons/icons';
+import { add, refreshOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-player-list',
@@ -15,7 +15,7 @@ import { add, arrowDownOutline, refreshOutline } from 'ionicons/icons';
     RouterLink,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
     IonList, IonItem, IonLabel, IonAvatar, IonBadge, IonSpinner, IonIcon,
-    IonChip
+    IonChip, IonCard, IonSearchbar
   ],
   templateUrl: './player-list.page.html',
   styleUrls: ['./player-list.page.scss']
@@ -27,9 +27,10 @@ export class PlayerListPage implements OnInit {
 
   goalsSortAsc = true;
   capsSortAsc = true;
+  searchTerm = '';
 
   constructor(private playerService: PlayerService) {
-    addIcons({ add, arrowDownOutline, refreshOutline });
+    addIcons({ add, refreshOutline });
   }
 
   ngOnInit(): void {
@@ -55,6 +56,17 @@ export class PlayerListPage implements OnInit {
     });
   }
 
+  search(event: any): void {
+    const term = event.target.value?.toLowerCase() || '';
+    this.searchTerm = term;
+    const filtered = this.players().filter(p =>
+      p.name.toLowerCase().includes(term) ||
+      p.position.toLowerCase().includes(term) ||
+      p.club.toLowerCase().includes(term)
+    );
+    this.sortedPlayers.set(filtered);
+  }
+
   sortByGoals(): void {
     const sorted = [...this.sortedPlayers()].sort((a, b) =>
       this.goalsSortAsc ? b.goals - a.goals : a.goals - b.goals
@@ -72,7 +84,13 @@ export class PlayerListPage implements OnInit {
   }
 
   resetSort(): void {
-    this.sortedPlayers.set([...this.players()]);
+    const term = this.searchTerm;
+    const filtered = this.players().filter(p =>
+      p.name.toLowerCase().includes(term) ||
+      p.position.toLowerCase().includes(term) ||
+      p.club.toLowerCase().includes(term)
+    );
+    this.sortedPlayers.set(filtered);
   }
 
   deletePlayer(id: string): void {

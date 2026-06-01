@@ -44,29 +44,53 @@ export class TeamFormPage implements OnInit {
   }
 
   saveTeam(): void {
-    this.statusMessage = '';
+  this.statusMessage = '';
 
-    if (!this.team.country?.trim()) {
-      this.statusMessage = 'O campo País é obrigatório.';
-      return;
-    }
-
-    if (this.team.id) {
-      this.teamService.updateTeam(this.team.id, this.team).subscribe({
-        next: () => this.router.navigate(['/teams']),
-        error: (err) => {
-          console.error('Erro ao atualizar seleção', err);
-          this.statusMessage = 'Erro ao atualizar seleção.';
-        }
-      });
-    } else {
-      this.teamService.createTeam(this.team).subscribe({
-        next: () => this.router.navigate(['/teams']),
-        error: (err) => {
-          console.error('Erro ao criar seleção', err);
-          this.statusMessage = 'Erro ao guardar seleção.';
-        }
-      });
-    }
+  if (!this.team.country?.trim()) {
+    this.statusMessage = 'O campo País é obrigatório.';
+    return;
   }
+
+  if (this.team.id) {
+    // edição — verifica se já existe outra equipa com o mesmo país
+    this.teamService.getTeams().subscribe({
+      next: (teams) => {
+        const duplicate = teams.some(t => 
+          t.country.toLowerCase() === this.team.country.toLowerCase() && t.id !== this.team.id
+        );
+        if (duplicate) {
+          this.statusMessage = 'Já existe uma seleção com este país.';
+          return;
+        }
+        this.teamService.updateTeam(this.team.id!, this.team).subscribe({
+          next: () => this.router.navigate(['/teams']),
+          error: (err) => {
+            console.error('Erro ao atualizar seleção', err);
+            this.statusMessage = 'Erro ao atualizar seleção.';
+          }
+        });
+      }
+    });
+  } else {
+    // criação — verifica se já existe equipa com o mesmo país
+    this.teamService.getTeams().subscribe({
+      next: (teams) => {
+        const duplicate = teams.some(t => 
+          t.country.toLowerCase() === this.team.country.toLowerCase()
+        );
+        if (duplicate) {
+          this.statusMessage = 'Já existe uma seleção com este país.';
+          return;
+        }
+        this.teamService.createTeam(this.team).subscribe({
+          next: () => this.router.navigate(['/teams']),
+          error: (err) => {
+            console.error('Erro ao criar seleção', err);
+            this.statusMessage = 'Erro ao guardar seleção.';
+          }
+        });
+      }
+    });
+  }
+}
 }
