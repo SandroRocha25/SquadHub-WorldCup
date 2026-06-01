@@ -1,1 +1,13 @@
 // Estilos em global.scss
+
+:host ::ng-deep ion-searchbar {
+  --color: #ffffff !important;
+  --placeholder-color: rgba(255,255,255,0.5) !important;
+  --icon-color: rgba(255,255,255,0.5) !important;
+  --background: #45454f !important;
+
+  .searchbar-input-container .searchbar-input {
+    color: #ffffff !important;
+    background: #45454f !important;
+  }
+}
