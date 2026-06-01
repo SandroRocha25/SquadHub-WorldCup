@@ -22,18 +22,7 @@ import { Team } from '../../../core/models/team';
   styleUrls: ['./player-form.page.scss']
 })
 export class PlayerFormPage implements OnInit {
-  player: Player = {
-    name: '',
-    position: '',
-    number: 0,
-    teamId: '',
-    isStartingXI: false,
-    fotoUrl: '',
-    birthDate: '',
-    club: '',
-    caps: 0,
-    goals: 0
-  };
+  player: Player = new Player();
 
   teams: Team[] = [];
   statusMessage = '';

@@ -18,13 +18,7 @@ import { Team } from '../../../core/models/team';
   styleUrls: ['./team-form.page.scss']
 })
 export class TeamFormPage implements OnInit {
-  team: Team = {
-    country: '',
-    confederation: '',
-    coach: '',
-    fifaRanking: 0,
-    flagUrl: ''
-  };
+  team: Team = new Team();
 
   statusMessage = '';
 
@@ -50,7 +44,7 @@ export class TeamFormPage implements OnInit {
   }
 
   if (this.team.id) {
-    // edição — verifica se já existe outra equipa com o mesmo país
+    //verifica se já existe outra equipa com o mesmo país
     this.teamService.getTeams().subscribe({
       next: (teams) => {
         const duplicate = teams.some(t => 
@@ -70,7 +64,7 @@ export class TeamFormPage implements OnInit {
       }
     });
   } else {
-    // criação — verifica se já existe equipa com o mesmo país
+    //verifica se já existe equipa com o mesmo país
     this.teamService.getTeams().subscribe({
       next: (teams) => {
         const duplicate = teams.some(t => 

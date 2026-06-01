@@ -8,17 +8,12 @@
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
-/* NÃO importar dark.system.css — causa sobreposição de azul do Ionic */
 @import 'theme/variables';
-
-// ─── Base ──────────────────────────────────────────────────────────────────
 
 * { font-family: 'Outfit', sans-serif; }
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb { background: var(--surface-hover); border-radius: 4px; }
-
-// ─── Ionic overrides ───────────────────────────────────────────────────────
 
 ion-content  { --background: var(--bg-dark); }
 ion-list     { background: transparent !important; }
@@ -73,8 +68,6 @@ ion-checkbox {
   --checkbox-background-checked: var(--brand-neon);
   --checkmark-color: #000;
 }
-
-// ─── Overlays (ion-select dropdown, confirmações) ──────────────────────────
 
 ion-alert {
   --background:    var(--surface-dark);
@@ -146,8 +139,6 @@ ion-popover {
   }
 }
 
-// ─── Badges ────────────────────────────────────────────────────────────────
-
 .badge-starter {
   background:     var(--brand-neon);
   color:          #000;
@@ -166,7 +157,6 @@ ion-popover {
   border-radius: 20px;
 }
 
-// ─── Card base ─────────────────────────────────────────────────────────────
 
 .sqd-card {
   background:    var(--surface-dark);
@@ -175,8 +165,6 @@ ion-popover {
   padding:       1.2rem;
   margin-bottom: 1rem;
 }
-
-// ─── Estados ───────────────────────────────────────────────────────────────
 
 .loading-state {
   display:         flex;
@@ -196,8 +184,6 @@ ion-popover {
   margin-top: 3rem;
   font-size:  1rem;
 }
-
-// ─── Detail rows ───────────────────────────────────────────────────────────
 
 .details-card { margin: 0 1rem 1.5rem; }
 
@@ -224,8 +210,6 @@ ion-popover {
   &.neon { color: var(--brand-neon); }
 }
 
-// ─── Section title ─────────────────────────────────────────────────────────
-
 .section-title {
   display:     flex;
   align-items: center;
@@ -238,7 +222,6 @@ ion-popover {
   ion-icon { color: var(--brand-neon); font-size: 1.2rem; }
 }
 
-// ─── Listas ────────────────────────────────────────────────────────────────
 
 .list-container { padding: 0.8rem 1rem; }
 
@@ -272,7 +255,6 @@ ion-popover {
   }
 }
 
-// ── Team list ──
 
 .team-row {
   background:    var(--surface-dark);
@@ -306,8 +288,6 @@ ion-popover {
 
   .row-arrow { color: var(--text-muted); font-size: 1rem; }
 }
-
-// ── Player list ──
 
 .player-row {
   background:    var(--surface-dark);
@@ -346,7 +326,6 @@ ion-popover {
   .row-arrow { color: var(--text-muted); font-size: 1rem; }
 }
 
-// ── Team detail ──
 
 .team-header {
   display:        flex;
@@ -393,8 +372,6 @@ ion-popover {
   p  { font-size: 0.8rem; color: var(--text-muted); }
 }
 
-// ── Player detail ──
-
 .player-header {
   display:        flex;
   flex-direction: column;
@@ -422,8 +399,6 @@ ion-popover {
 
   .badges { display: flex; gap: 8px; align-items: center; }
 }
-
-// ─── Home ──────────────────────────────────────────────────────────────────
 
 .hero {
   display:        flex;
@@ -480,8 +455,6 @@ ion-popover {
 
   .nav-arrow { color: var(--text-muted); font-size: 1.1rem; }
 }
-
-// ─── Formulários ───────────────────────────────────────────────────────────
 
 .form-container {
   padding:        1rem;
