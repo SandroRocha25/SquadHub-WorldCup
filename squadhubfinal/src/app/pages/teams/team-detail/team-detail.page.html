@@ -1,13 +1,79 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>team-detail</ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/teams"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes da Seleção</ion-title>
+    @if (team(); as t) {
+      <ion-buttons slot="end">
+        <ion-button [routerLink]="['/teams/edit', t.id]" fill="solid" color="warning">
+          Editar
+        </ion-button>
+      </ion-buttons>
+    }
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">team-detail</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  @if (team(); as t) {
+    <ion-card>
+      <img [src]="t.flagUrl" alt="Bandeira de {{ t.country }}"
+           style="width:100%; height:200px; object-fit:cover;">
+      <ion-card-header>
+        <ion-card-title>{{ t.country }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-label>
+              <strong>Confederação:</strong> {{ t.confederation }}
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <strong>Treinador:</strong> {{ t.coach }}
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <strong>Ranking FIFA:</strong> #{{ t.fifaRanking }}
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <h4 style="margin: 16px 0 8px; font-weight:700;">
+      <ion-icon name="people-outline"></ion-icon>
+      Jogadores Convocados
+    </h4>
+
+    @if (teamPlayers().length > 0) {
+      <ion-list>
+        @for (player of teamPlayers(); track player.id) {
+          <ion-item [routerLink]="['/players', player.id]" button detail="true">
+            <ion-avatar slot="start">
+              <img [src]="player.fotoUrl || 'https://via.placeholder.com/45'" [alt]="player.name">
+            </ion-avatar>
+            <ion-label>
+              <h3>{{ player.name }}</h3>
+              <p>{{ player.position }} | #{{ player.number }}</p>
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    } @else {
+      <p class="ion-text-center ion-padding" style="color: var(--ion-color-medium);">
+        Ainda não existem jogadores associados a esta seleção.
+      </p>
+    }
+
+  } @else {
+    <div class="ion-text-center ion-padding">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>A carregar detalhes da seleção...</p>
+    </div>
+  }
+
 </ion-content>
