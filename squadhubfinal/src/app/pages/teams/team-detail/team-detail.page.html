@@ -1,12 +1,12 @@
 <ion-header>
-  <ion-toolbar color="primary">
+  <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/teams"></ion-back-button>
     </ion-buttons>
     <ion-title>Detalhes da Seleção</ion-title>
     @if (team(); as t) {
       <ion-buttons slot="end">
-        <ion-button [routerLink]="['/teams/edit', t.id]" fill="solid" color="warning">
+        <ion-button [routerLink]="['/teams/edit', t.id]" fill="clear">
           Editar
         </ion-button>
       </ion-buttons>
@@ -14,66 +14,59 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-
+<ion-content>
   @if (team(); as t) {
-    <ion-card>
-      <img [src]="t.flagUrl" alt="Bandeira de {{ t.country }}"
-           style="width:100%; height:200px; object-fit:cover;">
-      <ion-card-header>
-        <ion-card-title>{{ t.country }}</ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-        <ion-list lines="none">
-          <ion-item>
-            <ion-label>
-              <strong>Confederação:</strong> {{ t.confederation }}
-            </ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label>
-              <strong>Treinador:</strong> {{ t.coach }}
-            </ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label>
-              <strong>Ranking FIFA:</strong> #{{ t.fifaRanking }}
-            </ion-label>
-          </ion-item>
-        </ion-list>
-      </ion-card-content>
-    </ion-card>
+    <div class="team-header">
+      <img class="team-flag" [src]="t.flagUrl" [alt]="t.country">
+      <h1>{{ t.country }}</h1>
+      <span class="confederation-badge">{{ t.confederation }}</span>
+    </div>
 
-    <h4 style="margin: 16px 0 8px; font-weight:700;">
+    <div class="sqd-card details-card">
+      <div class="detail-row">
+        <span class="detail-label">Treinador</span>
+        <span class="detail-value">{{ t.coach }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Ranking FIFA</span>
+        <span class="detail-value neon">#{{ t.fifaRanking }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Confederação</span>
+        <span class="detail-value">{{ t.confederation }}</span>
+      </div>
+    </div>
+
+    <div class="section-title">
       <ion-icon name="people-outline"></ion-icon>
       Jogadores Convocados
-    </h4>
+    </div>
 
-    @if (teamPlayers().length > 0) {
-      <ion-list>
-        @for (player of teamPlayers(); track player.id) {
-          <ion-item [routerLink]="['/players', player.id]" button detail="true">
-            <ion-avatar slot="start">
-              <img [src]="player.fotoUrl || 'https://via.placeholder.com/45'" [alt]="player.name">
-            </ion-avatar>
-            <ion-label>
-              <h3>{{ player.name }}</h3>
-              <p>{{ player.position }} | #{{ player.number }}</p>
-            </ion-label>
-          </ion-item>
-        }
-      </ion-list>
-    } @else {
-      <p class="ion-text-center ion-padding" style="color: var(--ion-color-medium);">
-        Ainda não existem jogadores associados a esta seleção.
-      </p>
-    }
+    <ion-list>
+      @for (player of teamPlayers(); track player.id) {
+        <ion-item class="player-item" [routerLink]="['/players', player.id]" button detail="true">
+          <ion-avatar slot="start">
+            <img [src]="player.fotoUrl || 'https://via.placeholder.com/45'" [alt]="player.name">
+          </ion-avatar>
+          <ion-label>
+            <h2>
+              {{ player.name }}
+              @if (player.isStartingXI) {
+                <span class="badge-starter">Titular</span>
+              }
+            </h2>
+            <p>{{ player.position }} | #{{ player.number }}</p>
+          </ion-label>
+        </ion-item>
+      } @empty {
+        <p class="empty-state">Ainda não existem jogadores associados.</p>
+      }
+    </ion-list>
 
   } @else {
-    <div class="ion-text-center ion-padding">
-      <ion-spinner name="crescent" color="primary"></ion-spinner>
-      <p>A carregar detalhes da seleção...</p>
+    <div class="loading-state">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>A carregar...</p>
     </div>
   }
-
 </ion-content>

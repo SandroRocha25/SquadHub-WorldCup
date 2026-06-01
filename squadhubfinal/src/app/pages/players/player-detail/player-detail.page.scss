@@ -1,0 +1,81 @@
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  gap: 1rem;
+  color: var(--squadhub-muted);
+
+  ion-spinner {
+    color: var(--squadhub-neon);
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.player-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 1.5rem;
+  gap: 0.8rem;
+
+  .player-avatar {
+    width: 100px;
+    height: 100px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--squadhub-neon);
+    }
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--squadhub-text);
+    text-align: center;
+  }
+
+  .badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+}
+
+.details-card {
+  margin: 0 1rem 1.5rem;
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--squadhub-border);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: var(--squadhub-muted);
+      font-size: 0.88rem;
+    }
+
+    .detail-value {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--squadhub-text);
+
+      &.neon {
+        color: var(--squadhub-neon);
+      }
+    }
+  }
+}

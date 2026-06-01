@@ -1,197 +1,67 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
-/* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
-
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
-
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
-
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --brand-neon: #ccff00;
-  --surface-dark: #1c1c21;
-  --surface-hover: #26262d;
-  --bg-dark: #38383f;
-  --text-main: #f8fafc;
-  --text-muted: #8b8b99;
-  --danger-color: #ff3366;
-}
+@import 'theme/variables';
 
 * {
   font-family: 'Outfit', sans-serif;
 }
 
-// Ionic theme overrides
 ion-content {
-  --background: var(--bg-dark);
-  --color: var(--text-main);
-}
-
-ion-toolbar {
-  --background: var(--surface-dark);
-  --color: var(--text-main);
-  --border-color: rgba(255, 255, 255, 0.05);
-}
-
-ion-menu ion-content {
-  --background: var(--surface-dark);
-}
-
-ion-item {
-  --background: var(--surface-dark);
-  --color: var(--text-main);
-  --border-color: rgba(255, 255, 255, 0.05);
-  --highlight-color-focused: var(--brand-neon);
-}
-
-ion-item.selected {
-  --color: var(--brand-neon);
-  border-left: 3px solid var(--brand-neon);
-  --background: rgba(204, 255, 0, 0.05);
-}
-
-ion-label {
-  --color: var(--text-main) !important;
-}
-
-ion-card {
-  --background: var(--surface-dark);
-  --color: var(--text-main);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  box-shadow: none;
-}
-
-ion-card-title {
-  color: var(--text-main);
-  font-weight: 700;
-}
-
-ion-card-subtitle {
-  color: var(--text-muted);
-}
-
-ion-card-content {
-  color: var(--text-muted);
+  --background: var(--squadhub-bg);
 }
 
 ion-list {
   background: transparent !important;
 }
 
+ion-card {
+  --background: var(--squadhub-surface);
+  border: 1px solid var(--squadhub-border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+ion-searchbar {
+  --background: var(--squadhub-surface);
+  --color: var(--squadhub-text);
+  --placeholder-color: var(--squadhub-muted);
+  --icon-color: var(--squadhub-muted);
+  --border-radius: 8px;
+}
+
 ion-chip {
-  --background: var(--surface-dark);
-  --color: var(--text-main);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  --background: var(--squadhub-surface);
+  --color: var(--squadhub-text);
+  border: 1px solid var(--squadhub-border);
   font-weight: 600;
-
-  &[color="primary"] {
-    --background: rgba(204, 255, 0, 0.1);
-    --color: var(--brand-neon);
-    border-color: var(--brand-neon);
-  }
-}
-
-ion-button {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-
-  &[color="success"] {
-    --background: var(--brand-neon);
-    --color: #000;
-    --background-hover: #b3e600;
-  }
-
-  &[color="primary"] {
-    --background: var(--brand-neon);
-    --color: #000;
-  }
-}
-
-ion-badge {
-  font-weight: 700;
-  padding: 6px 10px;
-  border-radius: 6px;
-}
-
-ion-input {
-  --background: var(--bg-dark);
-  --color: var(--text-main);
-  --placeholder-color: var(--text-muted);
-  --border-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  margin-top: 4px;
-
-  &:focus-within {
-    border-color: var(--brand-neon);
-  }
-}
-
-ion-select {
-  --background: var(--bg-dark);
-  --color: var(--text-main);
-  --placeholder-color: var(--text-muted);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  margin-top: 4px;
-}
-
-ion-checkbox {
-  --checkbox-background-checked: var(--brand-neon);
-  --checkmark-color: #000;
-  --border-color-checked: var(--brand-neon);
-}
-
-ion-spinner {
-  --color: var(--brand-neon);
 }
 
 ion-back-button {
-  --color: var(--brand-neon);
+  --color: var(--squadhub-neon);
 }
 
-ion-split-pane {
-  --border: 1px solid rgba(255, 255, 255, 0.05);
-  --side-width: 260px;
+ion-spinner {
+  color: var(--squadhub-neon);
 }
 
-// Scrollbar
-::-webkit-scrollbar { width: 8px; }
+ion-item {
+  --background: var(--squadhub-surface);
+  --color: var(--squadhub-text);
+  --border-color: var(--squadhub-border);
+}
+
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb {
-  background: var(--surface-hover);
+  background: var(--squadhub-hover);
   border-radius: 4px;
 }

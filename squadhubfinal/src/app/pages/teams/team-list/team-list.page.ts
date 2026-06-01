@@ -2,7 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
   IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle,
-  IonSpinner, IonIcon, IonGrid, IonRow, IonCol, IonSearchbar } from '@ionic/angular/standalone';
+  IonSpinner, IonIcon, IonGrid, IonRow, IonCol, IonSearchbar, IonList, IonAvatar, IonLabel } from '@ionic/angular/standalone';
 import { TeamService } from '../../../core/services/team';
 import { PlayerService } from '../../../core/services/player';
 import { Team } from '../../../core/models/team';
@@ -12,7 +12,7 @@ import { add, globeOutline, trophyOutline } from 'ionicons/icons';
 @Component({
   selector: 'app-team-list',
   standalone: true,
-  imports: [
+  imports: [IonLabel, IonAvatar, IonList, 
     RouterLink,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
     IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle,

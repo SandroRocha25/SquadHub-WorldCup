@@ -1,0 +1,57 @@
+ion-list {
+  background: transparent;
+  padding: 1rem;
+}
+
+.team-item {
+  --background: var(--squadhub-surface);
+  --color: var(--squadhub-text);
+  --border-color: transparent;
+  border-radius: 12px;
+  border: 1px solid var(--squadhub-border);
+  margin-bottom: 0.8rem;
+
+  ion-avatar {
+    width: 48px;
+    height: 32px;
+    border-radius: 4px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+  }
+
+  h2 {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--squadhub-text);
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: var(--squadhub-muted);
+  }
+}
+
+ion-card {
+  --background: var(--squadhub-surface);
+  border: 1px solid var(--squadhub-border);
+  border-radius: 12px;
+
+  ion-card-title {
+    color: var(--squadhub-text);
+    font-weight: 700;
+  }
+
+  ion-card-subtitle {
+    color: var(--squadhub-muted);
+    margin-top: 4px;
+  }
+
+  ion-card-content {
+    color: var(--squadhub-muted);
+  }
+}

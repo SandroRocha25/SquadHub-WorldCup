@@ -1,0 +1,58 @@
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  gap: 1rem;
+  color: var(--squadhub-muted);
+
+  ion-spinner {
+    color: var(--squadhub-neon);
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.form-container {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.sqd-card {
+  ion-item {
+    --background: transparent;
+    --color: var(--squadhub-text);
+    --border-color: transparent;
+
+    ion-label {
+      color: var(--squadhub-muted) !important;
+      font-size: 0.82rem !important;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    ion-input, ion-select, ion-toggle {
+      --color: var(--squadhub-text);
+      --placeholder-color: var(--squadhub-muted);
+      font-size: 0.95rem;
+    }
+  }
+}
+
+ion-toggle {
+  --track-background-checked: var(--squadhub-neon);
+  --handle-background-checked: #000;
+}
+
+.btn-save {
+  --background: var(--squadhub-neon);
+  --color: #000;
+  --border-radius: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0.5rem;
+}

@@ -1,2 +1,72 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
+
+:root {
+  /* Paleta SquadHub */
+  --squadhub-bg:       #38383f;
+  --squadhub-surface:  #1c1c21;
+  --squadhub-hover:    #26262d;
+  --squadhub-neon:     #ccff00;
+  --squadhub-neon-dim: #b3e600;
+  --squadhub-text:     #f8fafc;
+  --squadhub-muted:    #8b8b99;
+  --squadhub-danger:   #ff3366;
+  --squadhub-border:   rgba(255, 255, 255, 0.05);
+
+  /* Mapear para variáveis Ionic */
+  --ion-background-color:       var(--squadhub-bg);
+  --ion-text-color:             var(--squadhub-text);
+  --ion-color-primary:          var(--squadhub-neon);
+  --ion-color-primary-contrast: #000000;
+  --ion-color-danger:           var(--squadhub-danger);
+  --ion-color-medium:           var(--squadhub-muted);
+
+  --ion-toolbar-background:     var(--squadhub-surface);
+  --ion-toolbar-color:          var(--squadhub-text);
+
+  --ion-item-background:        var(--squadhub-surface);
+  --ion-item-color:             var(--squadhub-text);
+  --ion-border-color:           var(--squadhub-border);
+
+  --ion-font-family: 'Outfit', sans-serif;
+}
+
+/* Classes globais reutilizáveis */
+.sqd-card {
+  background: var(--squadhub-surface);
+  border-radius: 12px;
+  border: 1px solid var(--squadhub-border);
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.badge-starter {
+  background: var(--squadhub-neon);
+  color: #000;
+  font-weight: 800;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.badge-position {
+  background: var(--squadhub-hover);
+  color: var(--squadhub-muted);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--squadhub-muted);
+  margin-top: 3rem;
+  font-size: 1rem;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb {
+  background: var(--squadhub-hover);
+  border-radius: 4px;
+}
