@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
   IonItem, IonLabel, IonInput, IonSelect, IonSelectOption, IonCheckbox,
-  IonBackButton, IonText } from '@ionic/angular/standalone';
+  IonBackButton } from '@ionic/angular/standalone';
 import { PlayerService } from '../../../core/services/player';
 import { TeamService } from '../../../core/services/team';
 import { Player } from '../../../core/models/player';
@@ -16,7 +16,7 @@ import { Team } from '../../../core/models/team';
     FormsModule, RouterLink,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
     IonItem, IonLabel, IonInput, IonSelect, IonSelectOption, IonCheckbox,
-    IonBackButton, IonText
+    IonBackButton
   ],
   templateUrl: './player-form.page.html',
   styleUrls: ['./player-form.page.scss']

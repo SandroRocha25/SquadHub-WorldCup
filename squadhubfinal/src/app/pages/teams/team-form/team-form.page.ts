@@ -2,8 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-  IonItem, IonLabel, IonInput, IonSelect, IonSelectOption, IonBackButton,
-  IonText } from '@ionic/angular/standalone';
+  IonItem, IonLabel, IonInput, IonSelect, IonSelectOption, IonBackButton } from '@ionic/angular/standalone';
 import { TeamService } from '../../../core/services/team';
 import { Team } from '../../../core/models/team';
 
@@ -13,8 +12,7 @@ import { Team } from '../../../core/models/team';
   imports: [
     FormsModule, RouterLink,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-    IonItem, IonLabel, IonInput, IonSelect, IonSelectOption, IonBackButton,
-    IonText
+    IonItem, IonLabel, IonInput, IonSelect, IonSelectOption, IonBackButton
   ],
   templateUrl: './team-form.page.html',
   styleUrls: ['./team-form.page.scss']

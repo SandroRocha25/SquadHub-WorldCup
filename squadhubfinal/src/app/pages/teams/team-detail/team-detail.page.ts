@@ -1,7 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-  IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonSpinner,
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons, IonSpinner,
   IonItem, IonLabel, IonList, IonAvatar, IonBackButton, IonIcon } from '@ionic/angular/standalone';
 import { TeamService } from '../../../core/services/team';
 import { PlayerService } from '../../../core/services/player';
@@ -15,8 +14,7 @@ import { peopleOutline } from 'ionicons/icons';
   standalone: true,
   imports: [
     RouterLink,
-    IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons,
-    IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonSpinner,
+    IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonButtons, IonSpinner,
     IonItem, IonLabel, IonList, IonAvatar, IonBackButton, IonIcon
   ],
   templateUrl: './team-detail.page.html',
