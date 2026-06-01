@@ -1,26 +1,46 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
 
 :root {
-  --squadhub-bg:       #38383f;
-  --squadhub-surface:  #1c1c21;
-  --squadhub-hover:    #26262d;
-  --squadhub-neon:     #ccff00;
-  --squadhub-neon-dim: #b3e600;
-  --squadhub-text:     #f8fafc;
-  --squadhub-muted:    #8b8b99;
-  --squadhub-danger:   #ff3366;
-  --squadhub-border:   rgba(255, 255, 255, 0.05);
+  /* ── Paleta SquadHub ── */
+  --bg-dark:      #38383f;
+  --surface-dark: #1c1c21;
+  --surface-hover:#26262d;
+  --brand-neon:   #ccff00;
+  --brand-neon-dim:#b3e600;
+  --text-main:    #f8fafc;
+  --text-muted:   #8b8b99;
+  --danger-color: #ff3366;
+  --border-subtle: rgba(255, 255, 255, 0.05);
 
-  --ion-background-color:       var(--squadhub-bg);
-  --ion-text-color:             var(--squadhub-text);
-  --ion-color-primary:          var(--squadhub-neon);
-  --ion-color-primary-contrast: #000000;
-  --ion-color-danger:           var(--squadhub-danger);
-  --ion-color-medium:           var(--squadhub-muted);
-  --ion-toolbar-background:     var(--squadhub-surface);
-  --ion-toolbar-color:          var(--squadhub-text);
-  --ion-item-background:        var(--squadhub-surface);
-  --ion-item-color:             var(--squadhub-text);
-  --ion-border-color:           var(--squadhub-border);
-  --ion-font-family:            'Outfit', sans-serif;
+  /* ── Mapeamento Ionic ── */
+  --ion-background-color:              var(--bg-dark);
+  --ion-background-color-rgb:          56, 56, 63;
+  --ion-text-color:                    var(--text-main);
+  --ion-text-color-rgb:                248, 250, 252;
+
+  --ion-color-primary:                 var(--brand-neon);
+  --ion-color-primary-rgb:             204, 255, 0;
+  --ion-color-primary-contrast:        #000000;
+  --ion-color-primary-contrast-rgb:    0, 0, 0;
+  --ion-color-primary-shade:           var(--brand-neon-dim);
+  --ion-color-primary-tint:            #d6ff1a;
+
+  --ion-color-secondary:               var(--surface-hover);
+  --ion-color-secondary-contrast:      var(--text-main);
+
+  --ion-color-danger:                  var(--danger-color);
+  --ion-color-danger-rgb:              255, 51, 102;
+  --ion-color-danger-contrast:         #ffffff;
+  --ion-color-danger-shade:            #e02d5a;
+  --ion-color-danger-tint:             #ff4d7a;
+
+  --ion-color-medium:                  var(--text-muted);
+  --ion-color-medium-contrast:         var(--text-main);
+
+  --ion-toolbar-background:            var(--surface-dark);
+  --ion-toolbar-color:                 var(--text-main);
+  --ion-item-background:               var(--surface-dark);
+  --ion-item-color:                    var(--text-main);
+  --ion-border-color:                  var(--border-subtle);
+  --ion-font-family:                   'Outfit', sans-serif;
 }

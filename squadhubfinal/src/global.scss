@@ -8,257 +8,527 @@
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* NÃO importar dark.system.css — causa sobreposição de azul do Ionic */
 @import 'theme/variables';
 
-// ─── Base ─────────────────────────────────────────────────────────────────────
+// ─── Base ──────────────────────────────────────────────────────────────────
 
-* {
-  font-family: 'Outfit', sans-serif;
-}
+* { font-family: 'Outfit', sans-serif; }
 
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-thumb {
-  background: var(--squadhub-hover);
-  border-radius: 4px;
-}
+::-webkit-scrollbar-thumb { background: var(--surface-hover); border-radius: 4px; }
 
-// ─── Ionic overrides ──────────────────────────────────────────────────────────
+// ─── Ionic overrides ───────────────────────────────────────────────────────
 
-ion-content {
-  --background: var(--squadhub-bg);
-}
-
-ion-list {
-  background: transparent !important;
-}
+ion-content  { --background: var(--bg-dark); }
+ion-list     { background: transparent !important; }
 
 ion-item {
-  --background: var(--squadhub-surface);
-  --color: var(--squadhub-text);
-  --border-color: var(--squadhub-border);
+  --background:   var(--surface-dark);
+  --color:        var(--text-main);
+  --border-color: var(--border-subtle);
 }
 
-ion-back-button {
-  --color: var(--squadhub-neon);
-}
-
-ion-spinner {
-  color: var(--squadhub-neon);
-}
+ion-back-button { --color: var(--brand-neon); }
+ion-spinner     { color:   var(--brand-neon); }
 
 ion-searchbar {
-  --background: var(--squadhub-surface);
-  --color: var(--squadhub-text);
-  --placeholder-color: var(--squadhub-muted);
-  --icon-color: var(--squadhub-muted);
-  --border-radius: 8px;
+  --background:         var(--surface-hover);
+  --color:              var(--text-main);
+  --placeholder-color:  var(--text-muted);
+  --icon-color:         var(--text-muted);
+  --border-radius:      8px;
+  color:                var(--text-main);
+}
+
+ion-input {
+  --color:              var(--text-main);
+  --placeholder-color:  var(--text-muted);
+  color:                var(--text-main);
+}
+
+ion-select {
+  --placeholder-color:  var(--text-muted);
+  color:                var(--text-main);
+}
+
+ion-textarea {
+  --color:              var(--text-main);
+  --placeholder-color:  var(--text-muted);
+  color:                var(--text-main);
 }
 
 ion-chip {
-  --background: var(--squadhub-surface);
-  --color: var(--squadhub-text);
-  border: 1px solid var(--squadhub-border);
-  font-weight: 600;
+  --background: var(--surface-dark);
+  --color:      var(--text-muted);
+  border:       1px solid var(--border-subtle);
+  font-weight:  600;
 }
 
 ion-checkbox {
-  --checkbox-background-checked: var(--squadhub-neon);
+  --checkbox-background-checked: var(--brand-neon);
   --checkmark-color: #000;
 }
 
-// ─── Badges ───────────────────────────────────────────────────────────────────
+// ─── Overlays (ion-select dropdown, confirmações) ──────────────────────────
+
+ion-alert {
+  --background:    var(--surface-dark);
+  --border-radius: 12px;
+  --border-width:  1px;
+  --border-style:  solid;
+  --border-color:  var(--border-subtle);
+
+  .alert-wrapper {
+    background: var(--surface-dark) !important;
+    border:     1px solid var(--border-subtle);
+    border-radius: 12px;
+  }
+
+  .alert-head, .alert-title {
+    color: var(--text-main) !important;
+  }
+
+  .alert-message {
+    color: var(--text-muted) !important;
+  }
+
+  .alert-radio-label,
+  .alert-checkbox-label {
+    color: var(--text-main) !important;
+  }
+
+  .alert-radio-button.radio-selected .alert-radio-label {
+    color: var(--brand-neon) !important;
+  }
+
+  [aria-checked=true] .alert-radio-inner {
+    border-color: var(--brand-neon) !important;
+  }
+
+  .alert-button {
+    color: var(--brand-neon) !important;
+  }
+}
+
+ion-action-sheet {
+  --background:     var(--surface-dark);
+  --button-color:   var(--text-main);
+  --border-radius:  12px 12px 0 0;
+
+  .action-sheet-title {
+    color: var(--text-muted) !important;
+  }
+
+  .action-sheet-button {
+    color: var(--text-main) !important;
+  }
+
+  .action-sheet-selected {
+    color: var(--brand-neon) !important;
+  }
+}
+
+ion-popover {
+  --background:    var(--surface-dark);
+  --border-radius: 10px;
+  --border-color:  var(--border-subtle);
+  --border-width:  1px;
+  --border-style:  solid;
+
+  ion-item {
+    --background: transparent;
+    --color:      var(--text-main);
+  }
+}
+
+// ─── Badges ────────────────────────────────────────────────────────────────
 
 .badge-starter {
-  background: var(--squadhub-neon);
-  color: #000;
-  font-weight: 800;
-  font-size: 0.7rem;
-  padding: 2px 8px;
-  border-radius: 20px;
+  background:     var(--brand-neon);
+  color:          #000;
+  font-weight:    800;
+  font-size:      0.7rem;
+  padding:        2px 8px;
+  border-radius:  20px;
   text-transform: uppercase;
 }
 
 .badge-position {
-  background: var(--squadhub-hover);
-  color: var(--squadhub-muted);
-  font-size: 0.7rem;
-  padding: 2px 8px;
+  background:    var(--surface-hover);
+  color:         var(--text-muted);
+  font-size:     0.7rem;
+  padding:       2px 8px;
   border-radius: 20px;
 }
 
-// ─── Cards ────────────────────────────────────────────────────────────────────
+// ─── Card base ─────────────────────────────────────────────────────────────
 
 .sqd-card {
-  background: var(--squadhub-surface);
+  background:    var(--surface-dark);
   border-radius: 12px;
-  border: 1px solid var(--squadhub-border);
-  padding: 1.2rem;
+  border:        1px solid var(--border-subtle);
+  padding:       1.2rem;
   margin-bottom: 1rem;
 }
 
-// ─── Detail rows (team-detail, player-detail) ─────────────────────────────────
+// ─── Estados ───────────────────────────────────────────────────────────────
 
-.details-card {
-  margin: 0 1rem 1.5rem;
+.loading-state {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  height:          50vh;
+  gap:             1rem;
+  color:           var(--text-muted);
+
+  ion-spinner { width: 40px; height: 40px; }
 }
 
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid var(--squadhub-border);
+.empty-state {
+  text-align: center;
+  color:      var(--text-muted);
+  margin-top: 3rem;
+  font-size:  1rem;
+}
 
-  &:last-child {
-    border-bottom: none;
-  }
+// ─── Detail rows ───────────────────────────────────────────────────────────
+
+.details-card { margin: 0 1rem 1.5rem; }
+
+.detail-row {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  padding:         0.7rem 0;
+  border-bottom:   1px solid var(--border-subtle);
+
+  &:last-child { border-bottom: none; }
 }
 
 .detail-label {
-  color: var(--squadhub-muted);
+  color:     var(--text-muted);
   font-size: 0.88rem;
 }
 
 .detail-value {
   font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--squadhub-text);
+  font-size:   0.95rem;
+  color:       var(--text-main);
 
-  &.neon {
-    color: var(--squadhub-neon);
-  }
+  &.neon { color: var(--brand-neon); }
 }
 
-// ─── Section title ────────────────────────────────────────────────────────────
+// ─── Section title ─────────────────────────────────────────────────────────
 
 .section-title {
-  display: flex;
+  display:     flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 1rem 0.5rem;
+  gap:         8px;
+  padding:     0 1rem 0.5rem;
   font-weight: 700;
-  font-size: 1rem;
-  color: var(--squadhub-text);
+  font-size:   1rem;
+  color:       var(--text-main);
 
-  ion-icon {
-    color: var(--squadhub-neon);
-    font-size: 1.2rem;
-  }
+  ion-icon { color: var(--brand-neon); font-size: 1.2rem; }
 }
 
-// ─── States ───────────────────────────────────────────────────────────────────
+// ─── Listas ────────────────────────────────────────────────────────────────
 
-.loading-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 50vh;
-  gap: 1rem;
-  color: var(--squadhub-muted);
-
-  ion-spinner {
-    width: 40px;
-    height: 40px;
-  }
-}
-
-.empty-state {
-  text-align: center;
-  color: var(--squadhub-muted);
-  margin-top: 3rem;
-  font-size: 1rem;
-}
-
-// ─── List pages ───────────────────────────────────────────────────────────────
-
-.list-container {
-  padding: 0.8rem 1rem;
-}
+.list-container { padding: 0.8rem 1rem; }
 
 .row-actions {
-  display: flex;
-  gap: 8px;
-  padding: 8px 12px;
-  border-top: 1px solid var(--squadhub-border);
+  display:       flex;
+  gap:           8px;
+  padding:       8px 12px;
+  border-top:    1px solid var(--border-subtle);
 
-  ion-button {
-    flex: 1;
-  }
+  ion-button { flex: 1; }
 }
 
 .filter-sort-bar {
-  display: flex;
+  display:     flex;
   align-items: center;
-  gap: 8px;
-  padding: 0.8rem 1rem;
-  overflow-x: auto;
+  gap:         8px;
+  padding:     0.8rem 1rem;
+  overflow-x:  auto;
 
   ion-chip {
-    --color: var(--squadhub-muted);
-    border: 1px solid var(--squadhub-border);
+    --color:   var(--text-muted);
+    border:    1px solid var(--border-subtle);
     font-size: 0.8rem;
     flex-shrink: 0;
 
     &.active-sort {
       --background: rgba(204, 255, 0, 0.1);
-      --color: var(--squadhub-neon);
-      border-color: var(--squadhub-neon);
+      --color:      var(--brand-neon);
+      border-color: var(--brand-neon);
     }
   }
 }
 
-// ─── Forms ────────────────────────────────────────────────────────────────────
+// ── Team list ──
 
-.form-container {
-  padding: 1rem;
+.team-row {
+  background:    var(--surface-dark);
+  border:        1px solid var(--border-subtle);
+  border-radius: 12px;
+  margin-bottom: 0.6rem;
+  overflow:      hidden;
+
+  .team-row-main {
+    display:     flex;
+    align-items: center;
+    gap:         0.8rem;
+    padding:     0.8rem;
+    text-decoration: none;
+    &:active { background: var(--surface-hover); }
+  }
+
+  .team-flag {
+    width:       56px;
+    height:      36px;
+    object-fit:  cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .team-info {
+    flex: 1;
+    h2  { margin: 0; font-weight: 700; font-size: 1rem; color: var(--text-main); }
+    p   { margin: 0; font-size: 0.82rem; color: var(--text-muted); }
+  }
+
+  .row-arrow { color: var(--text-muted); font-size: 1rem; }
+}
+
+// ── Player list ──
+
+.player-row {
+  background:    var(--surface-dark);
+  border:        1px solid var(--border-subtle);
+  border-radius: 12px;
+  margin-bottom: 0.6rem;
+  overflow:      hidden;
+
+  .player-row-main {
+    display:     flex;
+    align-items: center;
+    gap:         0.8rem;
+    padding:     0.8rem;
+    text-decoration: none;
+    &:active { background: var(--surface-hover); }
+  }
+
+  .player-avatar-thumb {
+    width:         48px;
+    height:        48px;
+    object-fit:    cover;
+    border-radius: 50%;
+    border:        2px solid var(--brand-neon);
+    flex-shrink:   0;
+  }
+
+  .player-info {
+    flex: 1;
+    h2 {
+      margin: 0; font-weight: 700; font-size: 0.95rem;
+      color: var(--text-main); display: flex; align-items: center; gap: 6px;
+    }
+    p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+  }
+
+  .row-arrow { color: var(--text-muted); font-size: 1rem; }
+}
+
+// ── Team detail ──
+
+.team-header {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  padding:        2rem 1rem 1.5rem;
+  gap:            0.8rem;
+
+  .team-flag-hero {
+    width:         120px;
+    height:        80px;
+    object-fit:    cover;
+    border-radius: 8px;
+    border:        1px solid var(--border-subtle);
+  }
+
+  h1 {
+    font-size:   1.8rem;
+    font-weight: 800;
+    margin:      0;
+    color:       var(--text-main);
+  }
+
+  .confederation-badge {
+    background:     var(--surface-hover);
+    color:          var(--text-muted);
+    font-size:      0.78rem;
+    font-weight:    600;
+    padding:        4px 12px;
+    border-radius:  20px;
+    text-transform: uppercase;
+  }
+}
+
+.player-item {
+  --background:    var(--surface-dark);
+  --color:         var(--text-main);
+  --border-color:  transparent;
+  border-radius:   12px;
+  border:          1px solid var(--border-subtle);
+  margin-bottom:   0.6rem;
+
+  h2 { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+  p  { font-size: 0.8rem; color: var(--text-muted); }
+}
+
+// ── Player detail ──
+
+.player-header {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  padding:        2rem 1rem 1.5rem;
+  gap:            0.8rem;
+
+  .player-avatar-hero {
+    width: 100px; height: 100px;
+    img {
+      width: 100%; height: 100%;
+      object-fit:    cover;
+      border-radius: 50%;
+      border:        3px solid var(--brand-neon);
+    }
+  }
+
+  h1 {
+    font-size:   1.6rem;
+    font-weight: 800;
+    margin:      0;
+    color:       var(--text-main);
+    text-align:  center;
+  }
+
+  .badges { display: flex; gap: 8px; align-items: center; }
+}
+
+// ─── Home ──────────────────────────────────────────────────────────────────
+
+.hero {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  padding:        3rem 1rem 2rem;
+  gap:            0.5rem;
+
+  .hero-logo {
+    font-size:    2.8rem;
+    font-weight:  800;
+    color:        var(--text-main);
+    letter-spacing: -1px;
+    .neon { color: var(--brand-neon); }
+  }
+
+  .hero-subtitle { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+}
+
+.nav-cards {
+  padding: 0 1rem 2rem;
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
 }
 
+.nav-card {
+  display:       flex;
+  align-items:   center;
+  gap:           1rem;
+  padding:       1.2rem;
+  background:    var(--surface-dark);
+  border:        1px solid var(--border-subtle);
+  border-radius: 12px;
+  text-decoration: none;
+
+  .nav-card-icon {
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    width:           44px;
+    height:          44px;
+    background:      rgba(204, 255, 0, 0.08);
+    border-radius:   10px;
+    flex-shrink:     0;
+    ion-icon { font-size: 1.4rem; color: var(--brand-neon); }
+  }
+
+  .nav-card-text {
+    flex: 1;
+    h3 { margin: 0 0 2px; font-weight: 700; font-size: 1rem; color: var(--text-main); }
+    p  { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+  }
+
+  .nav-arrow { color: var(--text-muted); font-size: 1.1rem; }
+}
+
+// ─── Formulários ───────────────────────────────────────────────────────────
+
+.form-container {
+  padding:        1rem;
+  display:        flex;
+  flex-direction: column;
+  gap:            0.8rem;
+}
+
 .error-banner {
-  margin: 0.8rem 1rem 0;
-  padding: 0.7rem 1rem;
-  background: rgba(255, 51, 102, 0.1);
-  border: 1px solid var(--squadhub-danger);
+  margin:        0.8rem 1rem 0;
+  padding:       0.7rem 1rem;
+  background:    rgba(255, 51, 102, 0.1);
+  border:        1px solid var(--danger-color);
   border-radius: 8px;
-  color: var(--squadhub-danger);
-  font-size: 0.88rem;
+  color:         var(--danger-color);
+  font-size:     0.88rem;
 }
 
 .sqd-card ion-item {
-  --background: transparent;
-  --color: var(--squadhub-text);
-  --border-color: transparent;
+  --background:    transparent;
+  --color:         var(--text-main);
+  --border-color:  transparent;
 
   ion-label {
-    color: var(--squadhub-muted) !important;
-    font-size: 0.82rem !important;
+    color:       var(--text-muted) !important;
+    font-size:   0.82rem !important;
     font-weight: 600;
-    margin-bottom: 4px;
   }
 
-  ion-input,
+  ion-input {
+    --color:             var(--text-main);
+    --placeholder-color: var(--text-muted);
+    color:               var(--text-main);
+    font-size:           0.95rem;
+  }
+
   ion-select {
-    --color: var(--squadhub-text);
-    --placeholder-color: var(--squadhub-muted);
-    font-size: 0.95rem;
+    --placeholder-color: var(--text-muted);
+    color:               var(--text-main);
+    font-size:           0.95rem;
   }
 }
 
-.form-actions {
-  display: flex;
-  gap: 12px;
-}
+.form-actions { display: flex; gap: 12px; }
 
 .btn-save {
-  --background: var(--squadhub-neon);
-  --color: #000;
+  --background:    var(--brand-neon);
+  --color:         #000;
   --border-radius: 8px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  flex: 1;
+  font-weight:     800;
+  text-transform:  uppercase;
+  letter-spacing:  0.5px;
+  flex:            1;
 }

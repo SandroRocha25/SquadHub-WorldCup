@@ -32,7 +32,7 @@
       @for (player of sortedPlayers(); track player.id) {
         <div class="player-row">
           <a class="player-row-main" [routerLink]="['/players', player.id]">
-            <img class="player-avatar" [src]="player.fotoUrl || 'https://via.placeholder.com/45'" [alt]="player.name">
+            <img class="player-avatar-thumb" [src]="player.fotoUrl || 'https://via.placeholder.com/45'" [alt]="player.name">
             <div class="player-info">
               <h2>
                 {{ player.name }}

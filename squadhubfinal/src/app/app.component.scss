@@ -1,55 +1,41 @@
 ion-menu {
-  --width: 240px;
-  --background: var(--squadhub-surface);
+  --width:      260px;
+  --background: var(--surface-dark);
 
   ion-toolbar {
-    --background: var(--squadhub-surface);
-    border-bottom: 1px solid var(--squadhub-border);
+    --background: var(--surface-dark);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   ion-title {
     font-weight: 800;
-    font-size: 1.3rem;
-    color: var(--squadhub-text);
+    font-size:   1.3rem;
+    color:       var(--text-main);
 
-    .neon-dot {
-      color: var(--squadhub-neon);
-    }
+    .neon-dot { color: var(--brand-neon); }
   }
 
-  ion-list {
-    background: transparent;
-    padding-top: 0.5rem;
-  }
+  ion-list { background: transparent; padding-top: 0.5rem; }
 
   ion-item {
-    --background: transparent;
-    --color: var(--squadhub-muted);
-    --border-color: transparent;
+    --background:    transparent;
+    --color:         var(--text-muted);
+    --border-color:  transparent;
     --padding-start: 1.2rem;
-    font-weight: 600;
-    font-size: 1rem;
-    border-left: 3px solid transparent;
-    transition: all 0.2s;
+    font-weight:     600;
+    font-size:       1rem;
+    border-left:     3px solid transparent;
+    transition:      all 0.2s ease;
 
-    ion-icon {
-      color: var(--squadhub-muted);
-      transition: color 0.2s;
-    }
+    ion-icon { color: var(--text-muted); transition: color 0.2s; }
 
-    &.selected {
-      --color: var(--squadhub-neon);
-      --background: rgba(204, 255, 0, 0.05);
-      border-left-color: var(--squadhub-neon);
-
-      ion-icon {
-        color: var(--squadhub-neon);
-      }
-    }
-
+    &.selected,
     &:hover {
-      --color: var(--squadhub-neon);
-      --background: rgba(204, 255, 0, 0.05);
+      --color:         var(--brand-neon);
+      --background:    rgba(204, 255, 0, 0.05);
+      border-left-color: var(--brand-neon);
+
+      ion-icon { color: var(--brand-neon); }
     }
   }
 }

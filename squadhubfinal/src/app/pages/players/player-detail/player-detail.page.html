@@ -17,9 +17,9 @@
 <ion-content>
   @if (player(); as p) {
     <div class="player-header">
-      <ion-avatar class="player-avatar">
+      <div class="player-avatar-hero">
         <img [src]="p.fotoUrl || 'https://via.placeholder.com/100'" [alt]="p.name">
-      </ion-avatar>
+      </div>
       <h1>{{ p.name }}</h1>
       <div class="badges">
         @if (p.isStartingXI) {
